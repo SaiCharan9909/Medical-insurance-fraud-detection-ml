@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AI Medical Insurance Fraud Detection</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+color:white;
+}
+
+/* background glow circles */
+
+body::before,
+body::after{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+border-radius:50%;
+filter:blur(120px);
+opacity:0.5;
+}
+
+body::before{
+background:#00c6ff;
+top:-200px;
+left:-200px;
+}
+
+body::after{
+background:#0072ff;
+bottom:-200px;
+right:-200px;
+}
+
+/* layout */
+
+.main-container{
+width:1100px;
+display:flex;
+gap:40px;
+}
+
+/* left side info */
+
+.info-panel{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.info-panel h1{
+font-size:40px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.info-panel p{
+opacity:0.8;
+line-height:1.7;
+}
+
+/* form card */
+
+.form-card{
+flex:1;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* inputs */
+
+.form-control{
+background:rgba(255,255,255,0.15);
+border:none;
+color:white;
+}
+
+.form-control::placeholder{
+color:#ddd;
+}
+
+.form-control:focus{
+background:rgba(255,255,255,0.25);
+box-shadow:none;
+color:white;
+}
+
+/* button */
+
+.btn-custom{
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+border:none;
+font-weight:600;
+padding:12px;
+transition:0.3s;
+}
+
+.btn-custom:hover{
+transform:scale(1.03);
+}
+
+/* result */
+
+.result{
+margin-top:25px;
+padding:15px;
+border-radius:10px;
+text-align:center;
+font-size:20px;
+font-weight:600;
+}
+
+.safe{
+background:rgba(0,255,150,0.2);
+}
+
+.fraud{
+background:rgba(255,0,0,0.25);
+}
+
+.footer{
+position:absolute;
+bottom:15px;
+font-size:13px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+<div class="info-panel">
+
+<h1>AI Fraud Detection System</h1>
+
+<p>
+This system uses Machine Learning to analyze medical insurance claim patterns
+and detect fraudulent activities.
+</p>
+
+<p>
+Built using Support Vector Machine (SVM), data preprocessing,
+and real-time prediction through a web interface.
+</p>
+
+</div>
+
+<div class="form-card">
+
+<h4 class="mb-4 text-center">Claim Details</h4>
+
+<form action="/predict" method="post">
+
+<div class="mb-3">
+<input type="number" name="months" class="form-control" placeholder="Months as Customer" required>
+</div>
+
+<div class="mb-3">
+<input type="number" name="age" class="form-control" placeholder="Customer Age" required>
+</div>
+
+<div class="mb-3">
+<input type="number" name="deductible" class="form-control" placeholder="Policy Deductible" required>
+</div>
+
+<div class="mb-3">
+<input type="number" name="premium" class="form-control" placeholder="Annual Premium" required>
+</div>
+
+<div class="d-grid">
+<button class="btn btn-custom btn-lg">
+Analyze Fraud Risk
+</button>
+</div>
+
+</form>
+
+{% if prediction %}
+
+{% if "Fraud" in prediction %}
+
+<div class="result fraud">
+🚨 Fraudulent Claim Detected
+</div>
+
+{% else %}
+
+<div class="result safe">
+✅ Legitimate Claim
+</div>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="footer">
+AI Fraud Detection • Machine Learning Project
+</div>
+
+</body>
+
+</html>
